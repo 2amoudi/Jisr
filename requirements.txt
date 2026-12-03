@@ -3,3 +3,8 @@ PySide6-Essentials==6.9.3; sys_platform == "linux"
 PySide6-Essentials>=6.6; sys_platform == "win32"
 cryptography>=42
 evdev>=1.6; sys_platform == "linux"
+# remote desktop
+av>=12
+numpy
+mss>=9
+dxcam>=0.0.5; sys_platform == "win32"

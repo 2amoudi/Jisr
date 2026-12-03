@@ -218,7 +218,7 @@ QPushButton#primary {{ background: {ACCENT}; color: white; border: none;
 QPushButton#primary:hover {{ background: {ACCENT_DARK}; }}
 QPushButton#danger {{ background: #b91c1c; color: white; border: none;
                       font-weight: 700; padding: 10px 18px; }}
-QPushButton#role {{ text-align: center; padding: 12px; border: 2px solid #e2e8f0;
+QPushButton#role {{ text-align: center; padding: 10px 6px; border: 2px solid #e2e8f0;
                     border-radius: 12px; background: white; }}
 QPushButton#role:checked {{ border-color: {ACCENT}; background: #f0fdfa; }}
 QPushButton#link {{ border: none; background: transparent; color: {ACCENT}; padding: 2px; }}
@@ -247,6 +247,7 @@ class MainWindow(QMainWindow):
         self.quitting = False
         self.tray_hint_shown = False
         self.hostname = socket.gethostname()
+        self.os_name = os_name()
         self.discovery = Discovery()
         self.discovery.start()
 
@@ -255,8 +256,12 @@ class MainWindow(QMainWindow):
         self._build()
         self._build_tray()
         self.retranslate()
-        self.role_group.button(0 if cfg["role"] == "host" else 1).setChecked(True)
-        self._set_role(cfg["role"], save=False)
+        if cfg.get("page") == "remote":
+            self.role_group.button(2).setChecked(True)
+            self._set_role("remote", save=False)
+        else:
+            self.role_group.button(0 if cfg["role"] == "host" else 1).setChecked(True)
+            self._set_role(cfg["role"], save=False)
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._refresh_found)
@@ -311,10 +316,11 @@ class MainWindow(QMainWindow):
         roles = QHBoxLayout()
         self.role_group = QButtonGroup(self)
         self.role_btns = []
-        for i, role in enumerate(("host", "guest")):
+        for i, role in enumerate(("host", "guest", "remote")):
             b = QPushButton(objectName="role")
             b.setCheckable(True)
             b.setMinimumHeight(64)
+            b.setMinimumWidth(150)
             b.clicked.connect(lambda _=False, r=role: self._set_role(r))
             self.role_group.addButton(b, i)
             self.role_btns.append(b)
@@ -324,6 +330,9 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
         self.stack.addWidget(self._build_host())
         self.stack.addWidget(self._build_guest())
+        from .rd_gui import RemotePage
+        self.remote = RemotePage(self)
+        self.stack.addWidget(self.remote)
         outer.addWidget(self.stack, 1)
 
         # footer
@@ -348,7 +357,7 @@ class MainWindow(QMainWindow):
         credit.addWidget(self.about_btn, 0, Qt.AlignRight)
         foot.addLayout(credit)
         outer.addLayout(foot)
-        self.resize(620, 800)
+        self.resize(680, 820)
 
     def _card(self):
         f = QFrame(objectName="card")
@@ -501,6 +510,8 @@ class MainWindow(QMainWindow):
         self.tagline.setText(self.t("tagline"))
         self.role_btns[0].setText(f"{self.t('role_host')}\n{self.t('role_host_desc')}")
         self.role_btns[1].setText(f"{self.t('role_guest')}\n{self.t('role_guest_desc')}")
+        self.role_btns[2].setText(f"{self.t('role_remote')}\n{self.t('role_remote_desc')}")
+        self.remote.retranslate()
         self.h_name_k.setText(self.t("device_name"))
         self.h_ip_k.setText(self.t("ip_address"))
         self.h_code_k.setText(self.t("pair_code"))
@@ -560,19 +571,30 @@ class MainWindow(QMainWindow):
         self._save(autostart=on)
 
     def _set_role(self, role, save=True):
+        if role == "remote":
+            self.stack.setCurrentIndex(2)
+            if save:
+                self._save(page="remote")
+            self._check_perms()
+            return
+        if save:
+            self.cfg["page"] = "kvm"
         busy = self.server is not None or self.client is not None
         if busy and role != self.cfg["role"]:
             self.role_group.button(0 if self.cfg["role"] == "host" else 1).setChecked(True)
+            self.stack.setCurrentIndex(0 if self.cfg["role"] == "host" else 1)
             QMessageBox.information(self, self.t("app_name"), self.t("switch_role_running"))
             return
         self.stack.setCurrentIndex(0 if role == "host" else 1)
+        self.role_group.button(0 if role == "host" else 1).setChecked(True)
         self._refresh_found()
         if save:
             self._save(role=role)
         self._check_perms()
 
     def _check_perms(self):
-        if IS_LINUX and not linux_permissions_ok(self.cfg["role"]):
+        role = "guest" if self.stack.currentIndex() == 2 else self.cfg["role"]
+        if IS_LINUX and not linux_permissions_ok(role):
             self.banner.show()
             return False
         self.banner.hide()
@@ -580,7 +602,7 @@ class MainWindow(QMainWindow):
 
     def _fix_perms(self):
         ok = linux_fix_permissions()
-        if ok and linux_permissions_ok(self.cfg["role"]):
+        if ok and linux_permissions_ok("guest" if self.stack.currentIndex() == 2 else self.cfg["role"]):
             self.banner.hide()
         elif ok:
             QMessageBox.information(self, self.t("app_name"), self.t("perm_restart"))
@@ -811,6 +833,7 @@ class MainWindow(QMainWindow):
         ev.accept()
 
     def _shutdown(self):
+        self.remote.shutdown()
         self._stop_host()
         self._stop_guest()
         self.discovery.stop()

@@ -48,7 +48,7 @@ jobs:
           create-args: python=3.12 evdev cryptography pip
           init-shell: bash
       - name: Install dependencies
-        run: python -m pip install "PySide6-Essentials==6.9.3" pyinstaller
+        run: python -m pip install -r requirements.txt pyinstaller
       - name: Build .deb
         run: LD_LIBRARY_PATH="$CONDA_PREFIX/lib" ./packaging/linux/build_deb.sh
       - name: Check compatibility (must not need glibc newer than 2.31 / Ubuntu 20.04)

@@ -289,6 +289,7 @@ class Discovery:
 
     def __init__(self):
         self.hosts = {}
+        self.rd_hosts = {}        # remote-desktop computers on the LAN: id -> info
         self.running = False
         self.sock = None
 
@@ -319,10 +320,27 @@ class Discovery:
                 break
             except ValueError:
                 continue
-            if msg.get("app") != "jisr" or addr[0] == own:
+            if addr[0] == own:
+                continue
+            if msg.get("app") == "jisr-rd":
+                self.rd_hosts[str(msg.get("id"))] = {
+                    "ip": addr[0], "id": str(msg.get("id")), "port": int(msg.get("port", 24852)),
+                    "name": str(msg.get("name", addr[0]))[:40], "os": str(msg.get("os", ""))[:20],
+                    "seen": time.time()}
+                continue
+            if msg.get("app") != "jisr":
                 continue
             self.hosts[addr[0]] = {"ip": addr[0], "name": str(msg.get("name", addr[0]))[:40],
                                    "os": str(msg.get("os", ""))[:20], "seen": time.time()}
+
+    def rd_current(self):
+        now = time.time()
+        return sorted((h for h in self.rd_hosts.values() if now - h["seen"] < 7),
+                      key=lambda h: h["name"].lower())
+
+    def rd_lookup(self, device_id):
+        h = self.rd_hosts.get(device_id)
+        return h if h and time.time() - h["seen"] < 7 else None
 
     def current(self):
         now = time.time()

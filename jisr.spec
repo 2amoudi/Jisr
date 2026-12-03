@@ -2,8 +2,10 @@
 import sys
 block_cipher = None
 is_win = sys.platform == "win32"
-hidden = ["jisr.capture_win", "jisr.inject_win", "jisr.winapi"] if is_win else \
+hidden = ["jisr.capture_win", "jisr.inject_win", "jisr.winapi", "dxcam", "comtypes"] if is_win else \
          ["jisr.capture_linux", "jisr.inject_linux"]
+hidden += ["jisr.rd_gui", "jisr.rd_host", "jisr.rd_viewer", "jisr.rd_media", "jisr.rd_proto",
+           "jisr.rd_files", "av", "numpy", "mss"]
 
 a = Analysis(["main.py"], pathex=["."], datas=[("assets", "assets")], hiddenimports=hidden,
              excludes=["tkinter", "unittest", "pydoc", "PySide6.QtQml", "PySide6.QtQuick",

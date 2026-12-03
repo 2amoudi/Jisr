@@ -58,6 +58,13 @@ DEFAULTS = {
     "autoresume": True,
     "was_running": False,
     "speed": 1.0,
+    "page": "kvm",
+    "rd_enabled": True,
+    "rd_server": None,
+    "rd_allow_requests": True,
+    "rd_remember": True,
+    "rd_recent": [],
+    "rd_saved": {},
 }
 
 
@@ -72,6 +79,9 @@ class Config(dict):
             pass
         if not self.get("lang"):
             self["lang"] = system_language()
+        if self.get("rd_server") is None:
+            from . import RELAY_SERVER
+            self["rd_server"] = RELAY_SERVER
         if not self.get("code"):
             self["code"] = new_code()
         self.save()
