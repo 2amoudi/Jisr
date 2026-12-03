@@ -41,7 +41,9 @@ class AuthFailed(Exception):
 
 
 def password_key(password, salt):
-    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 120_000)
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    return PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt,
+                      iterations=120_000).derive(password.encode("utf-8"))
 
 
 def new_password_record(password):

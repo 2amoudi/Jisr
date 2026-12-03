@@ -12,4 +12,4 @@ DEVELOPER = {
 
 # Default ID/relay server for remote desktop (host[:port]). Set this to your own
 # server before building, e.g. "jisr.hadtcs.com". Users can change it in the app.
-RELAY_SERVER = ""
+RELAY_SERVER = "jisr.hadtcs.com"

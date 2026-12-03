@@ -89,6 +89,11 @@ class ViewerSession(QObject):
             server = parse_server(self.cfg.get("rd_server"))
             if not server:
                 raise ConnectFailed("no_server")
+            direct = self._try_direct(server, t)
+            if direct:
+                self.route = "p2p"
+                self.expect_id = t
+                return direct
             try:
                 s = socket.create_connection(server, timeout=10)
             except OSError:
@@ -111,6 +116,28 @@ class ViewerSession(QObject):
             raise ConnectFailed("offline")
         self.route = "lan"
         return s
+
+    def _try_direct(self, server, target):
+        """Ask the server for the computer's direct addresses and race them (2 s)."""
+        from .p2p import connect_first
+        try:
+            s = socket.create_connection(server, timeout=8)
+        except OSError:
+            raise ConnectFailed("server_unreachable")
+        try:
+            s.sendall((json.dumps({"t": "lookup", "id": target}) + "\n").encode())
+            msg = json.loads(LineReader(s).readline(8) or b"{}")
+        except (OSError, ValueError):
+            return None                     # older server without direct support
+        finally:
+            s.close()
+        if msg.get("t") == "offline":
+            raise ConnectFailed("offline")
+        cands = [tuple(c) for c in msg.get("list", []) if isinstance(c, list) and len(c) == 2]
+        sock = connect_first(cands, timeout=2.0)
+        if sock:
+            log.info("direct connection to %s", sock.getpeername())
+        return sock
 
     def _run(self):
         try:
@@ -137,6 +164,8 @@ class ViewerSession(QObject):
                 elif m.get("t") == "auth_fail":
                     raise ConnectFailed(m.get("reason", "denied"))
                 elif m.get("t") == "auth_ok":
+                    if getattr(self, "expect_id", None) and m.get("id") != self.expect_id:
+                        raise ConnectFailed("network")
                     self.info = m
                     break
             if key and self.password and self.cfg.get("rd_remember", True):
@@ -174,8 +203,8 @@ class ViewerSession(QObject):
                     continue
                 if res is None:
                     continue
-                arr, w, h = res
-                img = QImage(arr.data, w, h, arr.strides[0], QImage.Format_RGB32).copy()
+                buf, w, h = res
+                img = QImage(buf, w, h, w * 4, QImage.Format_RGB32).copy()
                 with self.lock:
                     pending = self.latest is not None
                     self.latest = img
@@ -587,7 +616,7 @@ class SessionWindow(QMainWindow):
         self.view.setFocus()
 
     def _stats(self, st):
-        route = self.t("rd_route_lan") if st["route"] == "lan" else self.t("rd_route_relay")
+        route = self.t("rd_route_relay") if st["route"] == "relay" else self.t("rd_route_lan")
         self.stat.setText(f"{st['fps']} fps · {st['rtt']} ms · {st['kbps'] / 1000:.1f} Mbps · {route}  ")
         if self.isFullScreen():
             pos = self.mapFromGlobal(QCursor.pos())

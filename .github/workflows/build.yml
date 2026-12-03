@@ -45,10 +45,15 @@ jobs:
       - uses: mamba-org/setup-micromamba@v2
         with:
           environment-name: build
-          create-args: python=3.12 evdev cryptography pip
+          create-args: python=3.12 evdev pip
           init-shell: bash
       - name: Install dependencies
-        run: python -m pip install -r requirements.txt pyinstaller
+        run: |
+          # cryptography wheel with OpenSSL built in, for glibc 2.28+ (Ubuntu 20.04)
+          python -m pip download cryptography --only-binary=:all: --no-deps -d wh \
+            --platform manylinux_2_28_x86_64 --python-version 3.12 --implementation cp
+          python -m pip install wh/cryptography-*.whl cffi
+          python -m pip install -r requirements.txt pyinstaller
       - name: Build .deb
         run: LD_LIBRARY_PATH="$CONDA_PREFIX/lib" ./packaging/linux/build_deb.sh
       - name: Check compatibility (must not need glibc newer than 2.31 / Ubuntu 20.04)

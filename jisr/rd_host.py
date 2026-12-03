@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 
+from .p2p import UPnP, is_private, local_ipv4
 from .protocol import PKT, T_MOVE
 from .rd_files import CHUNK, Incoming, downloads_dir, list_dir, pack_chunk, unpack_chunk
 from .rd_proto import (M_FILE, M_INPUT, M_JSON, M_VIDEO, RD_PORT, RELAY_PORT, check_proof,
@@ -277,6 +278,10 @@ class RemoteHostService:
         self.lan_sock = None
         self.relay_sock = None
         self.state = "off"
+        self.expected = {}                 # public ip -> time (announced by the server)
+        self.upnp = UPnP()
+        self.upnp_map = None
+        self.lan_ok = False
         if not cfg.get("rd_id"):
             self._new_identity()
 
@@ -312,7 +317,9 @@ class RemoteHostService:
             s.bind(("0.0.0.0", RD_PORT))
             s.listen(8)
             self.lan_sock = s
+            self.lan_ok = True
             _thread(self._lan_loop)
+            _thread(self._upnp_loop)
         except OSError as ex:
             log.warning("LAN listener: %s", ex)
         _thread(self._relay_loop)
@@ -320,6 +327,8 @@ class RemoteHostService:
 
     def stop(self):
         self.running = False
+        self.lan_ok = False
+        _thread(self.upnp.unmap)
         for s in (self.lan_sock, self.relay_sock):
             try:
                 s and s.close()
@@ -365,7 +374,11 @@ class RemoteHostService:
                 c, addr = self.lan_sock.accept()
             except OSError:
                 break
-            self._spawn(c, addr[0])
+            ip = addr[0]
+            if not is_private(ip) and time.monotonic() - self.expected.get(ip, -1e9) > 60:
+                c.close()            # internet connections only when announced by our server
+                continue
+            self._spawn(c, ip)
 
     # ---------------------------------------------------------------- relay
     def _relay_loop(self):
@@ -380,7 +393,8 @@ class RemoteHostService:
                 self.relay_sock = s
                 reader = LineReader(s)
                 self._send_line(s, {"t": "register", "id": self.device_id,
-                                    "token": self.cfg["rd_token"], "name": self.name})
+                                    "token": self.cfg["rd_token"], "name": self.name,
+                                    **self._direct_info()})
                 reply = json.loads(reader.readline(15) or b"{}")
                 if reply.get("e") == "id_taken":
                     self._new_identity()
@@ -400,7 +414,9 @@ class RemoteHostService:
                     if not line:
                         raise ConnectionError("server closed")
                     msg = json.loads(line)
-                    if msg.get("t") == "incoming":
+                    if msg.get("t") == "expect":
+                        self.expected[str(msg.get("ip"))] = time.monotonic()
+                    elif msg.get("t") == "incoming":
                         _thread(self._accept_relay, server, msg["sid"], msg.get("from", "?"))
             except (OSError, ValueError, ConnectionError) as ex:
                 if self.running:
@@ -412,6 +428,31 @@ class RemoteHostService:
                     self.relay_sock and self.relay_sock.close()
                 except OSError:
                     pass
+
+    def _direct_info(self):
+        return {"lan": local_ipv4(), "port": RD_PORT if self.lan_ok else 0,
+                "upnp": list(self.upnp_map) if self.upnp_map else None}
+
+    def _upnp_loop(self):
+        """Ask the router to forward our port so internet viewers can connect directly."""
+        while self.running:
+            if parse_server(self.cfg.get("rd_server")):
+                try:
+                    mapped = self.upnp.map_port(RD_PORT)
+                except Exception as ex:
+                    log.debug("upnp: %s", ex)
+                    mapped = None
+                if mapped != self.upnp_map:
+                    self.upnp_map = mapped
+                    try:
+                        if self.relay_sock:
+                            self._send_line(self.relay_sock, {"t": "update", **self._direct_info()})
+                    except OSError:
+                        pass
+            for _ in range(20 * 60):          # renew every 20 minutes
+                if not self.running:
+                    return
+                time.sleep(1)
 
     @staticmethod
     def _send_line(sock, obj):

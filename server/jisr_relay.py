@@ -31,6 +31,7 @@ class Relay:
         except (OSError, ValueError):
             self.ids = {}
         self.online = {}                         # id -> (writer, name)
+        self.direct = {}                         # id -> {"public": ip, "lan": [...], "port", "upnp"}
         self.pending = {}                        # sid -> future(reader, writer)
         self.attempts = {}                       # ip -> [timestamps]
         self.stats = {"sessions": 0, "bytes": 0}
@@ -67,7 +68,9 @@ class Relay:
         t = msg.get("t")
         try:
             if t == "register":
-                await self.on_register(msg, reader, writer)
+                await self.on_register(msg, reader, writer, ip)
+            elif t == "lookup":
+                await self.on_lookup(msg, writer, ip)
             elif t == "connect":
                 await self.on_connect(msg, reader, writer, ip)
             elif t == "accept":
@@ -86,7 +89,7 @@ class Relay:
         await writer.drain()
 
     # ---------------------------------------------------- computers register
-    async def on_register(self, msg, reader, writer):
+    async def on_register(self, msg, reader, writer, ip="?"):
         did, token = str(msg.get("id", "")), str(msg.get("token", ""))
         if not (did.isdigit() and len(did) == 9 and len(token) >= 16):
             await self.send(writer, {"t": "error", "e": "bad_request"})
@@ -102,6 +105,10 @@ class Relay:
         if old:
             old[0].close()
         self.online[did] = (writer, str(msg.get("name", ""))[:40])
+        lan = [str(x) for x in msg.get("lan", [])][:8]
+        upnp = msg.get("upnp")
+        self.direct[did] = {"public": ip, "lan": lan, "port": int(msg.get("port", 0) or 0),
+                            "upnp": [str(upnp[0]), int(upnp[1])] if upnp else None}
         await self.send(writer, {"t": "registered", "id": did})
         log.info("online %s", did)
         try:
@@ -109,14 +116,45 @@ class Relay:
                 line = await asyncio.wait_for(reader.readline(), 90)
                 if not line:
                     break
-                if json.loads(line).get("t") == "ping":
+                m = json.loads(line)
+                if m.get("t") == "ping":
                     await self.send(writer, {"t": "pong"})
+                elif m.get("t") == "update":        # new UPnP mapping / addresses
+                    d = self.direct.get(did)
+                    if d is not None:
+                        upnp = m.get("upnp")
+                        d["upnp"] = [str(upnp[0]), int(upnp[1])] if upnp else None
+                        d["lan"] = [str(x) for x in m.get("lan", d["lan"])][:8]
         except (asyncio.TimeoutError, ValueError):
             pass
         finally:
             if self.online.get(did, (None,))[0] is writer:
                 del self.online[did]
+                self.direct.pop(did, None)
                 log.info("offline %s", did)
+
+    # ---------------------------------------------------- direct (P2P) lookup
+    async def on_lookup(self, msg, writer, ip):
+        did = str(msg.get("id", ""))
+        host = self.online.get(did)
+        d = self.direct.get(did)
+        if not host or not d:
+            await self.send(writer, {"t": "offline"})
+            return
+        cands = []
+        if d["port"]:
+            if ip == d["public"]:                       # same network behind the same router
+                cands += [[a, d["port"]] for a in d["lan"]]
+            if d["public"] in d["lan"]:                 # the computer has a public address itself
+                cands.append([d["public"], d["port"]])
+        if d["upnp"] and ip != d["public"]:
+            cands.append(d["upnp"])
+        if cands:
+            try:
+                await self.send(host[0], {"t": "expect", "ip": ip})
+            except (ConnectionError, OSError):
+                pass
+        await self.send(writer, {"t": "candidates", "list": cands})
 
     # ---------------------------------------------------- viewer connects
     async def on_connect(self, msg, reader, writer, ip):
