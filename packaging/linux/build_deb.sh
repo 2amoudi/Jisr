@@ -21,8 +21,8 @@ Version: ${VERSION}
 Architecture: amd64
 Maintainer: Hassan Al-Amoudi <https://hadtcs.com>
 Installed-Size: ${SIZE}
-Depends: libegl1, libxkbcommon0, libfontconfig1, libdbus-1-3
-Recommends: libxcb-cursor0, libxkbcommon-x11-0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-shape0, policykit-1
+Depends: libegl1, libgl1, libxkbcommon0, libxkbcommon-x11-0, libfontconfig1, libdbus-1-3, libxcb-cursor0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-shape0, libxcb-xinerama0, libxcb-randr0, libxcb-xfixes0, libxcb-xkb1, libwayland-client0, libwayland-cursor0, libwayland-egl1
+Recommends: pkexec | policykit-1
 Section: utils
 Priority: optional
 Homepage: https://hadtcs.com
