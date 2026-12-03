@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Jisr
+Name[ar]=جسر
+Name[ur]=جسر
+GenericName=Mouse and keyboard sharing
+GenericName[ar]=مشاركة الماوس والكيبورد
+GenericName[ur]=ماؤس اور کی بورڈ شیئرنگ
+Comment=One mouse and keyboard for all your computers
+Comment[ar]=ماوس وكيبورد واحد لكل أجهزتك
+Comment[ur]=اپنے تمام کمپیوٹرز کے لیے ایک ماؤس اور کی بورڈ
+Exec=/opt/jisr/jisr
+Icon=jisr
+Terminal=false
+Categories=Utility;Network;
+Keywords=mouse;keyboard;share;kvm;
+StartupWMClass=jisr
