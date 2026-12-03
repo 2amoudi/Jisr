@@ -1,0 +1,63 @@
+name: Build Jisr
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: Build app
+        run: python -m PyInstaller --noconfirm --clean jisr.spec
+      - name: Build installer
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging\windows\installer.iss
+      - name: Portable zip
+        run: Compress-Archive -Path dist\Jisr -DestinationPath dist\Jisr-Portable-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jisr-Windows
+          path: |
+            dist/Jisr-Setup-*.exe
+            dist/Jisr-Portable-Windows.zip
+
+  ubuntu:
+    runs-on: ubuntu-22.04      # oldest supported base => package runs on 22.04 and newer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: Build .deb
+        run: ./packaging/linux/build_deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jisr-Ubuntu
+          path: dist/*.deb
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, ubuntu]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
