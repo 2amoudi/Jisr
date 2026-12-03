@@ -1,87 +1,199 @@
-# جسر — Jisr
-**ماوس وكيبورد واحد لكل أجهزتك** · برنامج مجاني يعمل بين **ويندوز ↔ أوبونتو** بأي ترتيب:
-ويندوز–ويندوز، أوبونتو–أوبونتو، ويندوز–أوبونتو، أو أوبونتو–ويندوز.
-حرّك الماوس خارج حافة الشاشة فيدخل مباشرة إلى شاشة الجهاز الآخر، والكيبورد ينتقل معه.
+<div align="center">
 
-الواجهة: العربية · English · اردو
+<img src="docs/banner.png" alt="جسر - Jisr" width="100%">
+
+<br>
+
+[![Release](https://img.shields.io/github/v/release/2amoudi/Jisr?style=flat-square&color=0f766e&label=الإصدار%20·%20Release)](https://github.com/2amoudi/Jisr/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/2amoudi/Jisr/total?style=flat-square&color=0f766e&label=التحميلات%20·%20Downloads)](https://github.com/2amoudi/Jisr/releases)
+[![Platforms](https://img.shields.io/badge/Windows%20%7C%20Ubuntu-supported-0f766e?style=flat-square)](#-التحميل)
+[![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
+
+### ⬇️ التحميل المباشر · Download
+
+<a href="https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe"><img src="https://img.shields.io/badge/Windows-Download%20Installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="تحميل لويندوز" height="48"></a>
+&nbsp;
+<a href="https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-Download%20.deb-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="تحميل لأوبونتو" height="48"></a>
+
+<sub>ويندوز 10 / 11 (64-bit) · أوبونتو 22.04 وما بعدها · <a href="https://github.com/2amoudi/Jisr/releases">كل الإصدارات</a></sub>
+
+</div>
 
 ---
 
-## التحميل والتثبيت
-| النظام | الملف | التثبيت |
+## 🌉 ما هو «جسر»؟
+
+**جسر** برنامج **مجاني** يجعلك تتحكم بأكثر من جهاز كمبيوتر باستخدام **ماوس وكيبورد واحد فقط**.
+حرّك الماوس خارج حافة الشاشة، فيدخل مباشرة إلى شاشة الجهاز المجاور، والكيبورد ينتقل معه — كأنها شاشة واحدة كبيرة.
+
+يعمل بين **ويندوز ↔ أوبونتو بأي ترتيب**: ويندوز مع ويندوز، أوبونتو مع أوبونتو، أو ويندوز مع أوبونتو، والماوس يمكن أن يكون موصولاً بأي جهاز منها.
+
+<div align="center">
+<img src="docs/showcase.png" alt="لقطات من برنامج جسر بالعربية والإنجليزية والأردو" width="100%">
+<br><sub>الواجهة متوفرة بالعربية · English · اردو</sub>
+</div>
+
+---
+
+## ✨ المميزات
+
+| | |
+|---|---|
+| ⚡ **سريع بلا تأخير** | اتصال مباشر داخل شبكتك المنزلية، بدون أي خادم خارجي أو إنترنت |
+| 🔒 **آمن ومشفّر** | كل حركة وكل ضغطة مفاتيح مشفرة، ولا يتصل أي جهاز إلا برمز اقتران من 6 أرقام |
+| 🖥️ **حتى 5 أجهزة** | جهاز رئيسي + جهاز إضافي في كل جهة (يمين، يسار، فوق، تحت) |
+| 🔎 **اكتشاف تلقائي** | الأجهزة في نفس الشبكة تظهر تلقائياً، بدون كتابة عناوين |
+| 🐧 **أوبونتو كامل** | يعمل على Wayland و Xorg، ويدعم لوحة اللمس في اللابتوب |
+| 🌐 **3 لغات** | العربية، الإنجليزية، الأردو — ولغة الكتابة تتبع إعدادات كل جهاز |
+| ⌨️ **تبديل يدوي** | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd> أو <kbd>Scroll Lock</kbd> |
+| 🚀 **يعمل في الخلفية** | تشغيل تلقائي مع النظام واستئناف آخر اتصال |
+
+---
+
+## 📥 التحميل
+
+| النظام | الملف | |
 |---|---|---|
-| ويندوز 10 / 11 (64-bit) | `Jisr-Setup-1.0.0.exe` | تشغيل الملف ← التالي ← تثبيت |
-| أوبونتو 22.04 وما بعدها | `jisr_1.0.0_amd64.deb` | نقرتين على الملف ← تثبيت، أو: `sudo apt install ./jisr_1.0.0_amd64.deb` |
+| **ويندوز 10 / 11** | المثبّت (موصى به) | [**Jisr-Setup-1.0.0.exe**](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe) |
+| **ويندوز 10 / 11** | نسخة محمولة بدون تثبيت | [Jisr-Portable-Windows.zip](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) |
+| **أوبونتو 22.04+** | حزمة ‎.deb | [**jisr_1.0.0_amd64.deb**](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb) |
 
-## طريقة الاستخدام (3 خطوات)
-1. **على الجهاز الذي فيه الماوس والكيبورد:** افتح «جسر» ← اختر **الجهاز الرئيسي** ← اضغط **تشغيل المشاركة**. سيظهر رمز اقتران من 6 أرقام.
-2. **على الجهاز الآخر:** افتح «جسر» ← اختر **جهاز إضافي** ← اختر الجهاز الرئيسي من القائمة (يظهر تلقائياً) ← أدخل الرمز.
-3. اضغط على مكان الشاشة في الرسم (يمين / يسار / فوق / تحت) ← **اتصال**.
+### طريقة التثبيت
 
-بعدها حرّك الماوس نحو تلك الحافة وستنتقل للجهاز الآخر. يمكن توصيل حتى **4 أجهزة إضافية** (جهاز في كل جهة).
+**ويندوز:** شغّل `Jisr-Setup-1.0.0.exe` ثم التالي ← تثبيت.
+> إذا ظهرت رسالة **«حمى Windows جهاز الكمبيوتر»** اضغط **مزيد من المعلومات** ثم **تشغيل على أي حال**. تظهر هذه الرسالة مع البرامج الجديدة غير الموقّعة رقمياً.
 
-**التبديل اليدوي:** `Ctrl + Alt + J` أو `Scroll Lock`.
-
-## مميزات
-- سريع جداً: اتصال مباشر داخل الشبكة المحلية، بدون أي خادم خارجي.
-- **مشفّر**: كل ضغطة مفاتيح مشفرة (X25519 + ChaCha20-Poly1305)، ولا يتصل أي جهاز إلا برمز الاقتران.
-- اكتشاف تلقائي للأجهزة في نفس الشبكة.
-- يعمل على أوبونتو بوضعي **Wayland** و **Xorg**.
-- لغة الكتابة (عربي/إنجليزي/أردو) تتبع إعدادات الجهاز المستقبِل، مثل الكيبورد الحقيقي.
-- تشغيل تلقائي مع النظام، واستئناف آخر اتصال، وأيقونة بجانب الساعة.
-
-## ملاحظات
-- **ويندوز — أول تشغيل:** لأن البرنامج غير موقّع رقمياً قد تظهر رسالة SmartScreen: اضغط «مزيد من المعلومات» ← «تشغيل على أي حال». (الحل النهائي: شهادة توقيع كود.)
-- **أوبونتو — أول تشغيل:** إذا ظهر شريط «يحتاج إذناً»، اضغط **منح الإذن** وأدخل كلمة المرور مرة واحدة. ملف ‎.deb‎ يضبط هذا تلقائياً.
-- **أوبونتو كجهاز رئيسي:** أثناء اتصال جهاز إضافي، يدير «جسر» حركة الماوس بنفسه (يمكن ضبط السرعة من البرنامج)، وتعمل اللمسة والنقر بإصبعين والتمرير بإصبعين في لوحة اللمس.
-- **ويندوز كجهاز إضافي:** للتحكم في نوافذ تعمل «كمسؤول» شغّل «جسر» كمسؤول أيضاً.
-- يجب أن يكون الجهازان على نفس الشبكة (نفس الراوتر).
-- النسخ واللصق ونقل الملفات بين الأجهزة غير مدعومة في هذا الإصدار.
+**أوبونتو:** افتح الطرفية في مجلد التحميل واكتب:
+```bash
+sudo apt install ./jisr_1.0.0_amd64.deb
+```
+> عند أول فتح، إذا ظهر شريط **«يحتاج جسر إذناً»** اضغط **منح الإذن** وأدخل كلمة مرور الجهاز مرة واحدة.
 
 ---
 
-## للمطوّر: بناء ملفات التحميل
-### الطريقة الأسهل (مجاناً عبر GitHub — تبني ويندوز وأوبونتو معاً)
-1. أنشئ مستودعاً جديداً على GitHub وارفع كل ملفات هذا المجلد.
-2. من تبويب **Actions** اختر **Build Jisr** ← **Run workflow**.
-3. بعد ~10 دقائق حمّل `Jisr-Windows` و `Jisr-Ubuntu` من أسفل صفحة التشغيل.
-4. لإصدار رسمي بروابط تحميل ثابتة لموقعك: أنشئ Tag باسم `v1.0.0` وسيُنشأ **Release** فيه الملفات تلقائياً.
+## 🚀 طريقة الاستخدام — 3 خطوات
 
-### على جهاز ويندوز مباشرة
-ثبّت Python 3.12 و Inno Setup 6 ثم شغّل `packaging\windows\build_windows.bat` ← الناتج `dist\Jisr-Setup-1.0.0.exe`.
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/ar_host.png" width="100%"><br><b>الجهاز الرئيسي</b></td>
+<td width="50%" align="center"><img src="docs/screenshots/ar_guest.png" width="100%"><br><b>الجهاز الإضافي</b></td>
+</tr>
+</table>
 
-### على أوبونتو
-```bash
-pip install -r requirements.txt pyinstaller
-./packaging/linux/build_deb.sh        # dist/jisr_1.0.0_amd64.deb
-```
+1. **على الجهاز الموصول به الماوس والكيبورد:** افتح «جسر» ← اختر **الجهاز الرئيسي** ← اضغط **تشغيل المشاركة**. سيظهر **رمز اقتران** من 6 أرقام.
+2. **على الجهاز الآخر:** افتح «جسر» ← اختر **جهاز إضافي** ← اختر الجهاز الرئيسي من القائمة ← أدخل الرمز.
+3. **اضغط على مكان الشاشة** في الرسم (يمين / يسار / فوق / تحت) ← **اتصال**.
 
-### التشغيل من الكود مباشرة
+✅ الآن حرّك الماوس نحو تلك الحافة وستنتقل للجهاز الآخر!
+
+---
+
+## ❓ أسئلة شائعة
+
+<details>
+<summary><b>لا يظهر الجهاز الرئيسي في القائمة؟</b></summary>
+
+- تأكد أن الجهازين على **نفس الشبكة** (نفس الراوتر أو الواي فاي).
+- تأكد أن **المشاركة تعمل** على الجهاز الرئيسي.
+- يمكنك كتابة عنوان الجهاز الرئيسي يدوياً (يظهر في خانة «عنوان الجهاز» على الجهاز الرئيسي).
+- في ويندوز: إذا سألك جدار الحماية، اختر **السماح**.
+</details>
+
+<details>
+<summary><b>لا يتحرك الماوس داخل بعض نوافذ ويندوز؟</b></summary>
+
+النوافذ التي تعمل «كمسؤول» تحتاج تشغيل «جسر» كمسؤول أيضاً: كلك يمين على أيقونة جسر ← تشغيل كمسؤول.
+</details>
+
+<details>
+<summary><b>كيف أحدّث البرنامج؟</b></summary>
+
+حمّل النسخة الجديدة من روابط التحميل أعلاه وثبّتها فوق القديمة. إعداداتك ورمز الاقتران تبقى كما هي.
+</details>
+
+<details>
+<summary><b>هل يعمل عبر الإنترنت بين مكانين مختلفين؟</b></summary>
+
+لا، «جسر» مصمم للأجهزة الموجودة على نفس الشبكة المحلية، وهذا ما يجعله سريعاً وآمناً.
+</details>
+
+<details>
+<summary><b>هل يدعم النسخ واللصق بين الأجهزة؟</b></summary>
+
+ليس في هذا الإصدار، وهي ميزة مخطط لها في الإصدارات القادمة.
+</details>
+
+---
+
+## 🇬🇧 English
+
+**Jisr** (Arabic for *bridge*) is a **free** app that lets you control several computers with **one mouse and keyboard**. Move the cursor past the edge of the screen and it continues on the next computer — the keyboard follows.
+
+- Works between **Windows ⇄ Ubuntu in any combination** (Windows 10/11 x64, Ubuntu 22.04+ on Wayland or Xorg)
+- **Fast** direct LAN connection, **end-to-end encrypted**, 6-digit pairing code
+- Automatic discovery, up to 4 extra computers, touchpad support, tray icon & autostart
+- Interface in **Arabic, English and Urdu**
+
+**How to use:** install Jisr on every computer → choose **Main computer** where the mouse and keyboard are plugged in and click **Start sharing** → on the other computer choose **Extra computer**, pick the main computer, enter the pairing code, click where the screen sits, then **Connect**. Manual switch: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> or <kbd>Scroll Lock</kbd>.
+
+**Download:** [Windows installer](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe) · [Windows portable](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) · [Ubuntu .deb](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb)
+
+---
+
+## 🇵🇰 اردو
+
+**جسر** ایک **مفت** پروگرام ہے جس سے آپ **ایک ہی ماؤس اور کی بورڈ** سے کئی کمپیوٹرز کو کنٹرول کر سکتے ہیں۔ ماؤس کو اسکرین کے کنارے سے باہر لے جائیں تو وہ اگلے کمپیوٹر کی اسکرین پر پہنچ جاتا ہے، اور کی بورڈ بھی ساتھ جاتا ہے۔
+
+- ونڈوز اور اوبنٹو کے درمیان کسی بھی ترتیب میں کام کرتا ہے
+- تیز، محفوظ اور انکرپٹڈ کنکشن
+- عربی، انگریزی اور اردو انٹرفیس
+
+**استعمال کا طریقہ:** ہر کمپیوٹر پر جسر انسٹال کریں ← جس کمپیوٹر سے ماؤس اور کی بورڈ جڑے ہیں اس پر **مرکزی کمپیوٹر** منتخب کر کے **شیئرنگ شروع کریں** ← دوسرے کمپیوٹر پر **اضافی کمپیوٹر** منتخب کریں، کوڈ درج کریں اور **جوڑیں**۔
+
+**ڈاؤن لوڈ:** [ونڈوز](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe) · [اوبنٹو](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb)
+
+---
+
+<details>
+<summary><b>🛠️ للمطوّرين · For developers</b></summary>
+
+### التشغيل من الكود
 ```bash
 pip install -r requirements.txt
 python main.py
 ```
+
+### البناء
+- **تلقائياً:** كل Tag جديد بصيغة `v*` يبني المثبّتات وينشئ Release عبر GitHub Actions (`.github/workflows/build.yml`).
+- **ويندوز يدوياً:** Python 3.12 + Inno Setup 6 ← `packaging\windows\build_windows.bat`
+- **أوبونتو يدوياً:** `pip install -r requirements.txt pyinstaller && ./packaging/linux/build_deb.sh`
 
 ### هيكل الكود
 | الملف | الوظيفة |
 |---|---|
 | `jisr/gui.py` | الواجهة (PySide6) |
 | `jisr/i18n.py` | نصوص العربية والإنجليزية والأردو |
-| `jisr/net.py` | الاتصال، الاكتشاف التلقائي |
-| `jisr/protocol.py` | البروتوكول والتشفير |
-| `jisr/core.py` | منطق الانتقال بين الشاشات والاختصارات |
-| `jisr/capture_win.py` / `inject_win.py` | التقاط وحقن الإدخال في ويندوز |
-| `jisr/capture_linux.py` / `inject_linux.py` | التقاط وحقن الإدخال في لينكس |
+| `jisr/net.py` | الاتصال والاكتشاف التلقائي |
+| `jisr/protocol.py` | البروتوكول والتشفير (X25519 + ChaCha20-Poly1305) |
+| `jisr/core.py` | منطق الانتقال بين الشاشات |
+| `jisr/capture_win.py` · `inject_win.py` | الإدخال في ويندوز |
+| `jisr/capture_linux.py` · `inject_linux.py` | الإدخال في لينكس (evdev / uinput) |
 
-السجل (للمشاكل): ويندوز `%APPDATA%\Jisr\jisr.log` · أوبونتو `~/.config/jisr/jisr.log`
-
----
-
-## English
-**Jisr** shares one mouse and keyboard between Windows and Ubuntu computers (any combination) over the local network. Install it on every computer, pick **Main computer** where the mouse and keyboard are attached, pick **Extra computer** on the others, enter the 6-digit pairing code, and click where the screen sits. Traffic is end-to-end encrypted. Hotkeys: `Ctrl+Alt+J` or `Scroll Lock`. Requirements: Windows 10/11 x64, Ubuntu 22.04+ (Wayland or Xorg).
+ملف السجل: ويندوز `%APPDATA%\Jisr\jisr.log` · أوبونتو `~/.config/jisr/jisr.log`
+</details>
 
 ---
 
-**المطوّر:** حسن العمودي · Hassan Al-Amoudi
-📞 0575566369 · 🌐 [hadtcs.com](https://hadtcs.com)
-مجاني ومفتوح المصدر (رخصة MIT).
+<div align="center">
+
+<img src="assets/icon.png" width="64">
+
+### المطوّر · Developer
+
+**حسن العمودي** · Hassan Al-Amoudi
+
+📞 [0575566369](tel:0575566369) &nbsp;·&nbsp; 🌐 [hadtcs.com](https://hadtcs.com)
+
+<sub>برنامج مجاني ومفتوح المصدر · Free & open source — [MIT License](LICENSE)</sub>
+
+</div>
