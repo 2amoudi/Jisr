@@ -11,11 +11,11 @@
 
 ### ⬇️ التحميل المباشر · Download
 
-<a href="https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe"><img src="https://img.shields.io/badge/Windows-Download%20Installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="تحميل لويندوز" height="48"></a>
+<a href="https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe"><img src="https://img.shields.io/badge/Windows-Download%20Installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="تحميل لويندوز" height="48"></a>
 &nbsp;
-<a href="https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-Download%20.deb-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="تحميل لأوبونتو" height="48"></a>
+<a href="https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-Download%20.deb-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="تحميل لأوبونتو" height="48"></a>
 
-<sub>ويندوز 10 / 11 (64-bit) · أوبونتو 22.04 وما بعدها · <a href="https://github.com/2amoudi/Jisr/releases">كل الإصدارات</a></sub>
+<sub>ويندوز 10 / 11 (64-bit) · أوبونتو 20.04 وما بعدها · <a href="https://github.com/2amoudi/Jisr/releases">كل الإصدارات</a></sub>
 
 </div>
 
@@ -54,18 +54,18 @@
 
 | النظام | الملف | |
 |---|---|---|
-| **ويندوز 10 / 11** | المثبّت (موصى به) | [**Jisr-Setup-1.0.0.exe**](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe) |
+| **ويندوز 10 / 11** | المثبّت (موصى به) | [**Jisr-Setup.exe**](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) |
 | **ويندوز 10 / 11** | نسخة محمولة بدون تثبيت | [Jisr-Portable-Windows.zip](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) |
-| **أوبونتو 22.04+** | حزمة ‎.deb | [**jisr_1.0.0_amd64.deb**](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb) |
+| **أوبونتو 20.04+** | حزمة ‎.deb | [**jisr_amd64.deb**](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb) |
 
 ### طريقة التثبيت
 
-**ويندوز:** شغّل `Jisr-Setup-1.0.0.exe` ثم التالي ← تثبيت.
+**ويندوز:** شغّل `Jisr-Setup.exe` ثم التالي ← تثبيت.
 > إذا ظهرت رسالة **«حمى Windows جهاز الكمبيوتر»** اضغط **مزيد من المعلومات** ثم **تشغيل على أي حال**. تظهر هذه الرسالة مع البرامج الجديدة غير الموقّعة رقمياً.
 
 **أوبونتو:** افتح الطرفية في مجلد التحميل واكتب:
 ```bash
-sudo apt install ./jisr_1.0.0_amd64.deb
+sudo apt install ./jisr_amd64.deb
 ```
 > عند أول فتح، إذا ظهر شريط **«يحتاج جسر إذناً»** اضغط **منح الإذن** وأدخل كلمة مرور الجهاز مرة واحدة.
 
@@ -129,14 +129,14 @@ sudo apt install ./jisr_1.0.0_amd64.deb
 
 **Jisr** (Arabic for *bridge*) is a **free** app that lets you control several computers with **one mouse and keyboard**. Move the cursor past the edge of the screen and it continues on the next computer — the keyboard follows.
 
-- Works between **Windows ⇄ Ubuntu in any combination** (Windows 10/11 x64, Ubuntu 22.04+ on Wayland or Xorg)
+- Works between **Windows ⇄ Ubuntu in any combination** (Windows 10/11 x64, Ubuntu 20.04+ on Wayland or Xorg)
 - **Fast** direct LAN connection, **end-to-end encrypted**, 6-digit pairing code
 - Automatic discovery, up to 4 extra computers, touchpad support, tray icon & autostart
 - Interface in **Arabic, English and Urdu**
 
 **How to use:** install Jisr on every computer → choose **Main computer** where the mouse and keyboard are plugged in and click **Start sharing** → on the other computer choose **Extra computer**, pick the main computer, enter the pairing code, click where the screen sits, then **Connect**. Manual switch: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> or <kbd>Scroll Lock</kbd>.
 
-**Download:** [Windows installer](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe) · [Windows portable](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) · [Ubuntu .deb](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb)
+**Download:** [Windows installer](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) · [Windows portable](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) · [Ubuntu .deb](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb)
 
 ---
 
@@ -150,7 +150,7 @@ sudo apt install ./jisr_1.0.0_amd64.deb
 
 **استعمال کا طریقہ:** ہر کمپیوٹر پر جسر انسٹال کریں ← جس کمپیوٹر سے ماؤس اور کی بورڈ جڑے ہیں اس پر **مرکزی کمپیوٹر** منتخب کر کے **شیئرنگ شروع کریں** ← دوسرے کمپیوٹر پر **اضافی کمپیوٹر** منتخب کریں، کوڈ درج کریں اور **جوڑیں**۔
 
-**ڈاؤن لوڈ:** [ونڈوز](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup-1.0.0.exe) · [اوبنٹو](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_1.0.0_amd64.deb)
+**ڈاؤن لوڈ:** [ونڈوز](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) · [اوبنٹو](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb)
 
 ---
 

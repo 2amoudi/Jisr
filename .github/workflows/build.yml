@@ -30,24 +30,36 @@ jobs:
         with:
           name: Jisr-Windows
           path: |
-            dist/Jisr-Setup-*.exe
+            dist/Jisr-Setup.exe
             dist/Jisr-Portable-Windows.zip
 
   ubuntu:
-    runs-on: ubuntu-22.04      # oldest supported base => package runs on 22.04 and newer
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Python and native modules from conda-forge are built for old glibc, so the
+      # package runs on Ubuntu 20.04 and every newer release.
+      - uses: mamba-org/setup-micromamba@v2
         with:
-          python-version: "3.12"
+          environment-name: build
+          create-args: python=3.12 evdev cryptography pip
+          init-shell: bash
       - name: Install dependencies
-        run: python -m pip install -r requirements.txt pyinstaller
+        run: python -m pip install "PySide6-Essentials==6.9.3" pyinstaller
       - name: Build .deb
-        run: ./packaging/linux/build_deb.sh
+        run: LD_LIBRARY_PATH="$CONDA_PREFIX/lib" ./packaging/linux/build_deb.sh
+      - name: Check compatibility (must not need glibc newer than 2.31 / Ubuntu 20.04)
+        run: |
+          MAX=$(for f in dist/jisr/jisr $(find dist/jisr/_internal -name "*.so*"); do objdump -T "$f" 2>/dev/null | grep -oE "GLIBC_2\.[0-9]+"; done | sort -uV | tail -1)
+          echo "Highest glibc needed: $MAX"
+          python -c "import sys; v=int('$MAX'.split('.')[1]); sys.exit(1 if v > 31 else 0)"
       - uses: actions/upload-artifact@v4
         with:
           name: Jisr-Ubuntu
-          path: dist/*.deb
+          path: dist/jisr_amd64.deb
 
   release:
     if: startsWith(github.ref, 'refs/tags/')

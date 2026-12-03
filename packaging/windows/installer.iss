@@ -1,5 +1,5 @@
 ; Inno Setup script for Jisr  (build: iscc packaging\windows\installer.iss)
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.2"
 
 [Setup]
 AppId={{6B2E9A4C-3F1D-4E8B-9C2A-71A5D0E4B1F3}
@@ -14,7 +14,7 @@ DefaultDirName={autopf}\Jisr
 DefaultGroupName=Jisr
 DisableProgramGroupPage=yes
 OutputDir=..\..\dist
-OutputBaseFilename=Jisr-Setup-{#AppVersion}
+OutputBaseFilename=Jisr-Setup
 SetupIconFile=..\..\assets\icon.ico
 UninstallDisplayIcon={app}\Jisr.exe
 Compression=lzma2/max

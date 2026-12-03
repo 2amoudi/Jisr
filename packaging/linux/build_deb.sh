@@ -45,5 +45,6 @@ command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q /usr/sha
 exit 0
 POST
 chmod 755 "$PKG/DEBIAN/postinst"
-dpkg-deb --root-owner-group --build "$PKG" "dist/jisr_${VERSION}_amd64.deb"
-echo "Built dist/jisr_${VERSION}_amd64.deb"
+# xz compression: readable by every Ubuntu release, including 20.04
+dpkg-deb -Zxz --root-owner-group --build "$PKG" "dist/jisr_amd64.deb"
+echo "Built dist/jisr_amd64.deb (version ${VERSION})"

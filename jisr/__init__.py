@@ -1,6 +1,6 @@
 """Jisr - one mouse and keyboard for all your computers."""
 APP_NAME = "Jisr"
-VERSION = "1.0.0"
+VERSION = "1.0.2"
 DEVELOPER = {
     "ar": "حسن العمودي",
     "en": "Hassan Al-Amoudi",

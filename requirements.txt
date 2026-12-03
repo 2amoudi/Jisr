@@ -1,3 +1,5 @@
-PySide6-Essentials>=6.6
+# PySide6 6.9.x is the newest series whose Linux wheels run on Ubuntu 20.04 (glibc 2.28+)
+PySide6-Essentials==6.9.3; sys_platform == "linux"
+PySide6-Essentials>=6.6; sys_platform == "win32"
 cryptography>=42
 evdev>=1.6; sys_platform == "linux"

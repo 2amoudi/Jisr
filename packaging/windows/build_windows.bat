@@ -9,7 +9,7 @@ set ISCC="%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
 if not exist %ISCC% set ISCC="%ProgramFiles%\Inno Setup 6\ISCC.exe"
 %ISCC% packaging\windows\installer.iss || goto :err
 echo.
-echo Done:  dist\Jisr-Setup-1.0.0.exe
+echo Done:  dist\Jisr-Setup.exe
 pause
 exit /b 0
 :err
