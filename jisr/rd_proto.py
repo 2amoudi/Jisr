@@ -30,8 +30,11 @@ RELAY_PORT = 21116       # relay / ID server
 M_VIDEO = 0x01           # flags(1) + h264 packet
 M_JSON = 0x02            # control / info / file-protocol messages
 M_FILE = 0x03            # tid(4) + chunk
+M_VIDEO2 = 0x04          # flags(1) + seq(4) + h264 packet  (viewers that send acks)
 # viewer -> host
 M_INPUT = 0x20           # n * 9-byte input packets (protocol.PKT)
+M_ACK = 0x21             # seq(4): frame displayed - lets the host bound the latency
+MAX_IN_FLIGHT = 2
 
 
 class AuthFailed(Exception):

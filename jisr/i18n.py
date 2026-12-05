@@ -310,6 +310,8 @@ S.update({
     "rd_view_only": {"ar": "مشاهدة فقط: الجهاز البعيد لم يمنح «جسر» إذن التحكم بالماوس والكيبورد بعد.",
                      "en": "View only: the remote computer hasn't given Jisr permission to control the mouse and keyboard yet.",
                      "ur": "صرف دیکھنا: ریموٹ کمپیوٹر نے ابھی جسر کو ماؤس اور کی بورڈ کنٹرول کی اجازت نہیں دی۔"},
+    "rd_actual_size": {"ar": "الحجم الأصلي", "en": "Original size", "ur": "اصل سائز"},
+    "rd_paste_text": {"ar": "لصق نص", "en": "Paste text", "ur": "متن چسپاں کریں"},
     "rd_fullscreen": {"ar": "ملء الشاشة", "en": "Full screen", "ur": "پوری اسکرین"},
     "rd_window": {"ar": "نافذة", "en": "Window", "ur": "ونڈو"},
     "rd_q_speed": {"ar": "أعلى سرعة", "en": "Fastest", "ur": "تیز ترین"},

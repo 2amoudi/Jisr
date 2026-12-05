@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">جسر</string>
+    <string name="tagline">تحكّم بأجهزتك من جوالك</string>
+    <string name="control_title">التحكم بجهاز</string>
+    <string name="target_hint">رقم الجهاز (9 أرقام) أو عنوان IP</string>
+    <string name="connect">اتصال</string>
+    <string name="lan_devices">أجهزة في شبكتك</string>
+    <string name="recent">الاتصالات الأخيرة</string>
+    <string name="none_yet">لا يوجد بعد — اكتب رقم الجهاز في الأعلى</string>
+    <string name="server">خادم الاتصال</string>
+    <string name="save">حفظ</string>
+    <string name="saved">تم الحفظ</string>
+    <string name="about">حول البرنامج</string>
+    <string name="developer">المطوّر: حسن العمودي</string>
+    <string name="free_note">برنامج مجاني لجميع الناس</string>
+    <string name="version">الإصدار</string>
+    <string name="password_title">كلمة مرور الجهاز</string>
+    <string name="password_msg">إذا كان للجهاز كلمة مرور أدخلها للدخول مباشرة، أو اتركها فارغة لطلب موافقة صاحب الجهاز.</string>
+    <string name="password">كلمة المرور</string>
+    <string name="remember">تذكّر كلمة المرور</string>
+    <string name="cancel">إلغاء</string>
+    <string name="connecting">جارِ الاتصال…</string>
+    <string name="waiting">بانتظار موافقة صاحب الجهاز…</string>
+    <string name="f_no_server">لم يتم ضبط خادم الاتصال</string>
+    <string name="f_server_unreachable">تعذّر الوصول لخادم الاتصال. تحقق من الإنترنت.</string>
+    <string name="f_offline">الجهاز غير متصل أو الرقم غير صحيح.</string>
+    <string name="f_password">كلمة المرور غير صحيحة.</string>
+    <string name="f_denied">رفض صاحب الجهاز الاتصال أو لم يرد.</string>
+    <string name="f_disabled">الجهاز لا يقبل طلبات الاتصال.</string>
+    <string name="f_wayland">الجهاز البعيد يعمل بوضع Wayland ولا يمكن التحكم به.</string>
+    <string name="f_network">انقطع الاتصال.</string>
+    <string name="session_ended">انتهى الاتصال</string>
+    <string name="disconnect">قطع</string>
+    <string name="keyboard">الكيبورد</string>
+    <string name="mode_touchpad">وضع لوحة اللمس</string>
+    <string name="mode_direct">وضع اللمس المباشر</string>
+    <string name="mode">الوضع</string>
+    <string name="quality">الجودة</string>
+    <string name="q_speed">أعلى سرعة</string>
+    <string name="q_balanced">متوازن</string>
+    <string name="q_best">أفضل جودة</string>
+    <string name="send_files">إرسال ملف</string>
+    <string name="remote_files">ملفات الجهاز</string>
+    <string name="keys">مفاتيح</string>
+    <string name="home">الرئيسي</string>
+    <string name="up">للأعلى</string>
+    <string name="close">إغلاق</string>
+    <string name="downloaded" formatted="true">تم التنزيل إلى مجلد التنزيلات/Jisr: %1$s</string>
+    <string name="uploading" formatted="true">جارِ الإرسال %1$s — %2$d٪</string>
+    <string name="sent_ok" formatted="true">تم الإرسال إلى الجهاز: %1$s</string>
+    <string name="view_only">مشاهدة فقط: الجهاز البعيد لم يسمح بالتحكم بعد</string>
+    <string name="route_direct">مباشر</string>
+    <string name="route_relay">عبر الخادم</string>
+    <string name="help_touchpad">حرّك إصبعك لتحريك المؤشر • نقرة = ضغط • ضغط مطوّل ثم سحب = سحب • نقرة بإصبعين = زر أيمن • إصبعان = تمرير • قرصة = تكبير</string>
+    <string name="help_direct">انقر حيث تريد • ضغط مطوّل = زر أيمن • إصبعان = تمرير • قرصة = تكبير</string>
+</resources>

@@ -14,8 +14,10 @@
 <a href="https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe"><img src="https://img.shields.io/badge/Windows-Download%20Installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="تحميل لويندوز" height="48"></a>
 &nbsp;
 <a href="https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-Download%20.deb-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="تحميل لأوبونتو" height="48"></a>
+&nbsp;
+<a href="https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Android.apk"><img src="https://img.shields.io/badge/Android-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="تحميل للأندرويد" height="48"></a>
 
-<sub>ويندوز 10 / 11 (64-bit) · أوبونتو 20.04 وما بعدها · <a href="https://github.com/2amoudi/Jisr/releases">كل الإصدارات</a></sub>
+<sub>ويندوز 10 / 11 (64-bit) · أوبونتو 20.04 وما بعدها · أندرويد 7 وما بعده · <a href="https://github.com/2amoudi/Jisr/releases">كل الإصدارات</a></sub>
 
 </div>
 
@@ -26,6 +28,7 @@
 **جسر** برنامج **مجاني** فيه ميزتان:
 - 🖱️ **ماوس وكيبورد واحد لكل أجهزتك** على نفس المكتب.
 - 🌍 **سطح المكتب البعيد**: تحكّم بأي جهاز من أي مكان عبر الإنترنت برقم الجهاز — مثل AnyDesk.
+- 📱 **تطبيق أندرويد**: تحكّم بكمبيوترك من جوالك أينما كنت.
 
 **مشاركة الماوس والكيبورد:** تتحكم بأكثر من جهاز كمبيوتر باستخدام **ماوس وكيبورد واحد فقط**.
 حرّك الماوس خارج حافة الشاشة، فيدخل مباشرة إلى شاشة الجهاز المجاور، والكيبورد ينتقل معه — كأنها شاشة واحدة كبيرة.
@@ -57,6 +60,9 @@
 | 🔗 **اتصال مباشر (P2P)** | يتصل الجهازان مباشرة عندما يمكن ذلك، ويستخدم الخادم فقط عند الحاجة |
 | 📂 **مشاركة الملفات** | أرسل ملفات للجهاز البعيد (أو اسحبها وأفلتها) وتصفّح ملفاته ونزّلها |
 | 🪟 **عدة اتصالات معاً** | افتح أكثر من جهاز في نفس الوقت، وأكثر من شخص يتصل بجهازك |
+| ⚡ **استجابة فورية** | تحكم ذكي في تدفق الصورة يمنع تراكم التأخير حتى على الإنترنت البطيء |
+| 🔍 **صورة حادة** | تحسين تلقائي لوضوح النص عند توقف الشاشة، ووضع «الحجم الأصلي» بدون تصغير |
+| 📱 **من الجوال** | تطبيق أندرويد بفك تشفير الفيديو بالعتاد، لمس مباشر أو وضع لوحة لمس، تكبير بإصبعين، وكتابة بالعربي |
 
 ---
 
@@ -67,6 +73,7 @@
 | **ويندوز 10 / 11** | المثبّت (موصى به) | [**Jisr-Setup.exe**](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) |
 | **ويندوز 10 / 11** | نسخة محمولة بدون تثبيت | [Jisr-Portable-Windows.zip](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) |
 | **أوبونتو 20.04+** | حزمة ‎.deb | [**jisr_amd64.deb**](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb) |
+| **أندرويد 7+** | تطبيق الجوال (سطح المكتب البعيد) | [**Jisr-Android.apk**](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Android.apk) |
 
 ### طريقة التثبيت
 
@@ -118,6 +125,30 @@ sudo apt install ./jisr_amd64.deb
 
 ---
 
+## 📱 تطبيق الأندرويد
+
+تحكّم بأي كمبيوتر عليه «جسر» من جوالك — في البيت، في العمل، أو من أي مكان عبر الإنترنت.
+
+**التثبيت:** حمّل [**Jisr-Android.apk**](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Android.apk) من الجوال وافتحه. إذا طلب الجوال السماح بالتثبيت من مصادر غير معروفة، اسمح للمتصفح بذلك ثم ثبّت.
+> قريباً على **Google Play** إن شاء الله.
+
+**الاستخدام:** افتح التطبيق ← اكتب **رقم الجهاز** (9 أرقام) ← **اتصال** ← أدخل كلمة مرور الجهاز أو انتظر موافقة صاحبه. أجهزة شبكتك تظهر تلقائياً في القائمة.
+
+| الحركة | وضع لوحة اللمس 🖱 (افتراضي) | وضع اللمس المباشر 👆 |
+|---|---|---|
+| تحريك إصبع واحد | يحرك المؤشر | سحب بالماوس |
+| نقرة | ضغطة يسار في مكان المؤشر | ضغطة يسار في مكان الإصبع |
+| ضغط مطوّل | بدء السحب (ثم حرّك الإصبع) | ضغطة يمين |
+| نقرة بإصبعين | ضغطة يمين | ضغطة يمين |
+| تحريك إصبعين | تمرير الصفحة | تمرير الصفحة |
+| قرصة بإصبعين | تكبير وتحريك الصورة | تكبير وتحريك الصورة |
+
+شريط الأدوات في الأعلى فيه: **الكيبورد** (الكتابة بالعربي والإنجليزي)، **مفاتيح خاصة** (Ctrl وAlt وShift وWin وEsc والأسهم وF1–F12)، تبديل الوضع، الجودة، **إرسال ملف** من الجوال، و**ملفات الجهاز** لتنزيلها إلى مجلد التنزيلات/Jisr.
+
+> 💡 الكتابة بالعربي من الجوال تعمل مباشرة عند التحكم بجهاز **ويندوز**. على أوبونتو تُكتب الحروف الإنجليزية مباشرة، وللعربي استخدم لغة الكيبورد في الجهاز نفسه.
+
+---
+
 ## ❓ أسئلة شائعة
 
 <details>
@@ -166,7 +197,9 @@ sudo apt install ./jisr_amd64.deb
 
 **How to use:** install Jisr on every computer → choose **Main computer** where the mouse and keyboard are plugged in and click **Start sharing** → on the other computer choose **Extra computer**, pick the main computer, enter the pairing code, click where the screen sits, then **Connect**. Manual switch: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> or <kbd>Scroll Lock</kbd>.
 
-**Download:** [Windows installer](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) · [Windows portable](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) · [Ubuntu .deb](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb)
+**Android app:** control any Jisr computer from your phone over the internet — hardware video decoding, touchpad or direct-touch modes, pinch-to-zoom, keyboard with special keys, file transfer. Install [Jisr-Android.apk](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Android.apk) (Android 7+); Google Play coming soon.
+
+**Download:** [Windows installer](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) · [Windows portable](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Portable-Windows.zip) · [Ubuntu .deb](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb) · [Android APK](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Android.apk)
 
 ---
 
@@ -180,7 +213,9 @@ sudo apt install ./jisr_amd64.deb
 
 **استعمال کا طریقہ:** ہر کمپیوٹر پر جسر انسٹال کریں ← جس کمپیوٹر سے ماؤس اور کی بورڈ جڑے ہیں اس پر **مرکزی کمپیوٹر** منتخب کر کے **شیئرنگ شروع کریں** ← دوسرے کمپیوٹر پر **اضافی کمپیوٹر** منتخب کریں، کوڈ درج کریں اور **جوڑیں**۔
 
-**ڈاؤن لوڈ:** [ونڈوز](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) · [اوبنٹو](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb)
+**اینڈرائیڈ ایپ:** اپنے فون سے کہیں سے بھی کمپیوٹر کنٹرول کریں — ٹچ پیڈ یا براہ راست ٹچ، زوم، کی بورڈ اور فائل ٹرانسفر۔
+
+**ڈاؤن لوڈ:** [ونڈوز](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Setup.exe) · [اوبنٹو](https://github.com/2amoudi/Jisr/releases/latest/download/jisr_amd64.deb) · [اینڈرائیڈ](https://github.com/2amoudi/Jisr/releases/latest/download/Jisr-Android.apk)
 
 ---
 
@@ -194,7 +229,8 @@ python main.py
 ```
 
 ### البناء
-- **تلقائياً:** كل Tag جديد بصيغة `v*` يبني المثبّتات وينشئ Release عبر GitHub Actions (`.github/workflows/build.yml`).
+- **تلقائياً:** كل Tag جديد بصيغة `v*` يبني المثبّتات وتطبيق الأندرويد (APK + AAB لـ Google Play) وينشئ Release عبر GitHub Actions (`.github/workflows/build.yml`).
+- **توقيع تطبيق الأندرويد:** ضع الأسرار `ANDROID_KEYSTORE_B64` و`ANDROID_STORE_PASSWORD` و`ANDROID_KEY_ALIAS` و`ANDROID_KEY_PASSWORD` في إعدادات المستودع.
 - **ويندوز يدوياً:** Python 3.12 + Inno Setup 6 ← `packaging\windows\build_windows.bat`
 - **أوبونتو يدوياً:** `pip install -r requirements.txt pyinstaller && ./packaging/linux/build_deb.sh`
 
@@ -208,6 +244,8 @@ python main.py
 | `jisr/core.py` | منطق الانتقال بين الشاشات |
 | `jisr/capture_win.py` · `inject_win.py` | الإدخال في ويندوز |
 | `jisr/capture_linux.py` · `inject_linux.py` | الإدخال في لينكس (evdev / uinput) |
+| `native/jisrcodec.c` | ترميز الفيديو (OpenH264) والتقاط شاشة ويندوز (DXGI) |
+| `android/` | تطبيق الأندرويد (Kotlin): `core/` البروتوكول والتشفير، والواجهة وفك الفيديو |
 
 ملف السجل: ويندوز `%APPDATA%\Jisr\jisr.log` · أوبونتو `~/.config/jisr/jisr.log`
 </details>

@@ -11,8 +11,8 @@ import time
 from .p2p import UPnP, is_private, local_ipv4
 from .protocol import PKT, T_MOVE
 from .rd_files import CHUNK, Incoming, downloads_dir, list_dir, pack_chunk, unpack_chunk
-from .rd_proto import (M_FILE, M_INPUT, M_JSON, M_VIDEO, RD_PORT, RELAY_PORT, check_proof,
-                       host_handshake)
+from .rd_proto import (M_ACK, M_FILE, M_INPUT, M_JSON, M_VIDEO, M_VIDEO2, MAX_IN_FLIGHT, RD_PORT,
+                       RELAY_PORT, check_proof, host_handshake)
 
 log = logging.getLogger("jisr.rd.host")
 IS_WIN = sys.platform == "win32"
@@ -67,6 +67,10 @@ class HostSession:
         self.viewer_id = ""
         self.quality = "balanced"
         self.keyframe = threading.Event()
+        self.wake = threading.Event()         # set on input / ack: capture right away
+        self.caps = set()
+        self.seq = 0
+        self.acked = 0
         self.incoming = {}
         self.injector = None
         self.cap = None
@@ -82,6 +86,7 @@ class HostSession:
             auth = json.loads(payload)
             self.viewer_name = str(auth.get("name", "?"))[:40]
             self.viewer_id = str(auth.get("id", ""))[:12]
+            self.caps = set(auth.get("caps", []))
             ok = check_proof(rec, self.chan.transcript, auth.get("proof"))
             if not ok:
                 if auth.get("proof"):
@@ -141,35 +146,62 @@ class HostSession:
     def _video_loop(self):
         from .rd_media import Encoder
         enc = Encoder(self.cap.width, self.cap.height, self.quality)
+        self.chan.send_json({"t": "vsize", "w": enc.w, "h": enc.h})
+        acks = "ack" in self.caps
         last_sent = 0.0
+        last_change = 0.0
+        refine_left = 0                    # extra encodes of a still picture (sharpening)
         next_t = time.monotonic()
         try:
             while self.alive:
                 if enc.quality != self.quality:
                     enc.set_quality(self.quality)
+                    self.chan.send_json({"t": "vsize", "w": enc.w, "h": enc.h})
                     self.keyframe.set()
-                force = self.keyframe.is_set()
-                interval = 1.0 / enc.fps
+                # never more than MAX_IN_FLIGHT frames on the way: bounded latency
+                if acks and self.seq - self.acked >= MAX_IN_FLIGHT:
+                    self.wake.clear()
+                    if not self.wake.wait(0.5) and self.seq - self.acked >= MAX_IN_FLIGHT:
+                        self.acked = self.seq          # lost ack: don't stall forever
+                    continue
                 now = time.monotonic()
                 if now < next_t:
-                    time.sleep(next_t - now)
-                next_t = max(next_t + interval, time.monotonic() - interval)
+                    self.wake.clear()
+                    self.wake.wait(next_t - now)
+                next_t = max(next_t + 1.0 / enc.fps, time.monotonic() - 1.0 / enc.fps)
+                force = self.keyframe.is_set()
                 frame = self.cap.grab(force=force)
+                now = time.monotonic()
+                if frame is not None:
+                    last_change = now
+                    refine_left = 8
+                elif refine_left and now - last_change > 0.15:
+                    frame = self.cap.grab(force=True)      # same picture again: encoder sharpens it
+                    refine_left -= 1
+                    time.sleep(0.02)
+                elif now - last_sent > 1.0:
+                    frame = self.cap.grab(force=True)      # keep-alive refresh
+                else:
+                    continue
                 if frame is None:
-                    if time.monotonic() - last_sent > 1.0:
-                        frame = self.cap.grab(force=True)     # refresh at least once a second
-                    else:
-                        continue
+                    continue
                 if force:
                     self.keyframe.clear()
                     enc.force_key = True
                 for key, data in enc.encode(frame):
-                    self.chan.send(M_VIDEO, bytes([1 if key else 0]) + data)
+                    if acks:
+                        self.seq += 1
+                        self.chan.send(M_VIDEO2, bytes([1 if key else 0]) +
+                                       self.seq.to_bytes(4, "big") + data)
+                    else:
+                        self.chan.send(M_VIDEO, bytes([1 if key else 0]) + data)
                 last_sent = time.monotonic()
         except Exception as ex:
             if self.alive:
                 log.info("video loop ended: %s", ex)
             self.close()
+        finally:
+            enc.close()
 
     # ---------------------------------------------------------------- input / control
     def _recv_loop(self):
@@ -177,7 +209,11 @@ class HostSession:
         ox, oy = self.offset
         while self.alive:
             mtype, payload = self.chan.recv()
-            if mtype == M_INPUT and self.injector is not None:
+            if mtype == M_ACK:
+                self.acked = max(self.acked, int.from_bytes(payload[:4], "big"))
+                self.wake.set()
+            elif mtype == M_INPUT and self.injector is not None:
+                self.wake.set()
                 for off in range(0, len(payload) - len(payload) % size, size):
                     t, a, b = PKT.unpack_from(payload, off)
                     if t == T_MOVE:
@@ -197,6 +233,8 @@ class HostSession:
             self.keyframe.set()
         elif t == "quality":
             self.quality = m.get("q", "balanced")
+        elif t == "text":
+            self._type_text(str(m.get("s", ""))[:2000])
         elif t == "ping":
             self.chan.send_json({"t": "pong", "ts": m.get("ts")})
         elif t == "put_begin":
@@ -215,6 +253,27 @@ class HostSession:
             self.chan.send_json(list_dir(m.get("path")))
         elif t == "get":
             _thread(self._send_file, m["tid"], m["path"])
+
+    def _type_text(self, text):
+        """Types text from phones/clipboard. Windows: any language; Linux: US-layout characters."""
+        if self.injector is None:
+            return
+        if IS_WIN:
+            from .inject_win import type_unicode
+            type_unicode(text)
+            return
+        from .keymap import char_to_keys
+        for ch in text:
+            keys = char_to_keys(ch)
+            if not keys:
+                continue
+            code, shift = keys
+            if shift:
+                self.injector.key(42, True)
+            self.injector.key(code, True)
+            self.injector.key(code, False)
+            if shift:
+                self.injector.key(42, False)
 
     def _send_file(self, tid, path):
         try:
@@ -351,7 +410,7 @@ class RemoteHostService:
     def _spawn(self, sock, origin):
         try:
             sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-            sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 512 * 1024)
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 256 * 1024)
         except OSError:
             pass
         sess = HostSession(self, sock, origin)

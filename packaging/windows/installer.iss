@@ -1,5 +1,5 @@
 ; Inno Setup script for Jisr  (build: iscc packaging\windows\installer.iss)
-#define AppVersion "1.0.2"
+#define AppVersion "1.2.0"
 
 [Setup]
 AppId={{6B2E9A4C-3F1D-4E8B-9C2A-71A5D0E4B1F3}

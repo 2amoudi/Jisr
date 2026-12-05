@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">جسر</string>
+    <string name="tagline">اپنے فون سے کمپیوٹرز کنٹرول کریں</string>
+    <string name="control_title">کمپیوٹر کنٹرول کریں</string>
+    <string name="target_hint">کمپیوٹر نمبر (9 ہندسے) یا آئی پی</string>
+    <string name="connect">جوڑیں</string>
+    <string name="lan_devices">آپ کے نیٹ ورک پر</string>
+    <string name="recent">حالیہ کنکشن</string>
+    <string name="none_yet">ابھی کچھ نہیں — اوپر کمپیوٹر نمبر لکھیں</string>
+    <string name="server">کنکشن سرور</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="saved">محفوظ ہو گیا</string>
+    <string name="about">تعارف</string>
+    <string name="developer">ڈویلپر: حسن العمودی</string>
+    <string name="free_note">سب کے لیے مفت</string>
+    <string name="version">ورژن</string>
+    <string name="password_title">کمپیوٹر کا پاس ورڈ</string>
+    <string name="password_msg">براہ راست جڑنے کے لیے پاس ورڈ درج کریں، یا مالک سے منظوری کے لیے خالی چھوڑ دیں۔</string>
+    <string name="password">پاس ورڈ</string>
+    <string name="remember">پاس ورڈ یاد رکھیں</string>
+    <string name="cancel">منسوخ</string>
+    <string name="connecting">جڑ رہا ہے…</string>
+    <string name="waiting">مالک کی منظوری کا انتظار…</string>
+    <string name="f_no_server">کنکشن سرور سیٹ نہیں</string>
+    <string name="f_server_unreachable">کنکشن سرور تک رسائی نہیں ہو سکی۔ انٹرنیٹ چیک کریں۔</string>
+    <string name="f_offline">کمپیوٹر آف لائن ہے یا نمبر غلط ہے۔</string>
+    <string name="f_password">غلط پاس ورڈ۔</string>
+    <string name="f_denied">مالک نے مسترد کیا یا جواب نہیں دیا۔</string>
+    <string name="f_disabled">وہ کمپیوٹر درخواستیں قبول نہیں کرتا۔</string>
+    <string name="f_wayland">ریموٹ کمپیوٹر Wayland استعمال کرتا ہے، کنٹرول ممکن نہیں۔</string>
+    <string name="f_network">رابطہ منقطع ہو گیا۔</string>
+    <string name="session_ended">سیشن ختم ہو گیا</string>
+    <string name="disconnect">منقطع</string>
+    <string name="keyboard">کی بورڈ</string>
+    <string name="mode_touchpad">ٹچ پیڈ موڈ</string>
+    <string name="mode_direct">براہ راست ٹچ موڈ</string>
+    <string name="mode">موڈ</string>
+    <string name="quality">معیار</string>
+    <string name="q_speed">تیز ترین</string>
+    <string name="q_balanced">متوازن</string>
+    <string name="q_best">بہترین معیار</string>
+    <string name="send_files">فائل بھیجیں</string>
+    <string name="remote_files">ریموٹ فائلیں</string>
+    <string name="keys">کیز</string>
+    <string name="home">ہوم</string>
+    <string name="up">اوپر</string>
+    <string name="close">بند کریں</string>
+    <string name="downloaded" formatted="true">ڈاؤن لوڈز/Jisr میں محفوظ: %1$s</string>
+    <string name="uploading" formatted="true">بھیجا جا رہا ہے %1$s — %2$d%%</string>
+    <string name="sent_ok" formatted="true">کمپیوٹر کو بھیج دیا: %1$s</string>
+    <string name="view_only">صرف دیکھنا: ریموٹ کمپیوٹر نے کنٹرول کی اجازت نہیں دی</string>
+    <string name="route_direct">براہ راست</string>
+    <string name="route_relay">سرور کے ذریعے</string>
+    <string name="help_touchpad">انگلی سرکائیں = پوائنٹر • ٹیپ = کلک • دیر تک دبا کر کھینچیں = ڈریگ • دو انگلیوں سے ٹیپ = دایاں کلک • دو انگلیاں = اسکرول • چٹکی = زوم</string>
+    <string name="help_direct">جہاں کلک کرنا ہو ٹیپ کریں • دیر تک دبائیں = دایاں کلک • دو انگلیاں = اسکرول • چٹکی = زوم</string>
+</resources>

@@ -7,10 +7,10 @@ import sys
 log = logging.getLogger("jisr.rd.media")
 IS_WIN = sys.platform == "win32"
 
-QUALITY = {   # name -> (max width, fps, bitrate kbps)
-    "speed": (1280, 30, 2000),
-    "balanced": (1920, 30, 4000),
-    "best": (3840, 60, 9000),
+QUALITY = {   # name -> (max width, fps, bitrate kbps at 1080p, max QP)
+    "speed": (1280, 30, 2500, 38),
+    "balanced": (2560, 60, 6000, 32),
+    "best": (7680, 60, 12000, 26),
 }
 
 _u8p = ctypes.POINTER(ctypes.c_uint8)
@@ -35,7 +35,7 @@ def native():
     else:
         L = ctypes.CDLL(os.path.join(base, "linux", "libjisrcodec.so"))
     vp, ci = ctypes.c_void_p, ctypes.c_int
-    L.jc_enc_new.argtypes = [ci, ci, ctypes.c_float, ci, ci]
+    L.jc_enc_new.argtypes = [ci, ci, ctypes.c_float, ci, ci, ci]
     L.jc_enc_new.restype = vp
     L.jc_enc_frame.argtypes = [vp, vp, ci, ci, ci, ci, ctypes.POINTER(_u8p), ctypes.POINTER(ci)]
     L.jc_enc_frame.restype = ci
@@ -139,7 +139,7 @@ class Encoder:
 
     def set_quality(self, quality):
         self.quality = quality if quality in QUALITY else "balanced"
-        max_w, self.fps, kbps = QUALITY[self.quality]
+        max_w, self.fps, kbps, max_qp = QUALITY[self.quality]
         scale = min(1.0, max_w / self.src_w)
         self.w = max(16, int(self.src_w * scale) // 2 * 2)
         self.h = max(16, int(self.src_h * scale) // 2 * 2)
@@ -147,7 +147,7 @@ class Encoder:
         kbps = int(kbps * max(0.5, min(2.0, pixels_ratio)))
         self.close()
         self.h264 = native().jc_enc_new(self.w, self.h, float(self.fps), kbps,
-                                         min(4, os.cpu_count() or 2))
+                                         min(4, os.cpu_count() or 2), max_qp)
         if not self.h264:
             raise RuntimeError("H.264 encoder failed to start")
         self.force_key = True

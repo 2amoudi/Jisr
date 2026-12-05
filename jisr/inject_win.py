@@ -97,3 +97,21 @@ class WinInjector:
 
     def close(self):
         self.release_all()
+
+
+KEYEVENTF_UNICODE = 0x0004
+
+
+def type_unicode(text):
+    """Types any text (Arabic, Urdu, emoji...) independent of the keyboard layout."""
+    for ch in text:
+        if ch == "\n":
+            ch = "\r"
+        units = ch.encode("utf-16-le")
+        for i in range(0, len(units), 2):
+            code = int.from_bytes(units[i:i + 2], "little")
+            for flags in (KEYEVENTF_UNICODE, KEYEVENTF_UNICODE | KEYEVENTF_KEYUP):
+                inp = INPUT(type=INPUT_KEYBOARD)
+                inp.ki.wScan = code
+                inp.ki.dwFlags = flags
+                _send(inp)

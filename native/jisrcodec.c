@@ -70,14 +70,37 @@ static void bgra_to_i420(const uint8_t *src, int stride, int sw, int sh,
     }
 }
 
+/* Chroma is up-sampled bilinearly (centre-sited, 3/4-1/4 weights) instead of repeating each
+   sample over a 2x2 block - this keeps coloured text and edges much sharper. */
+static void upsample_row(const uint8_t *c, int cw, int16_t *out, int w)
+{
+    for (int i = 0; i < w; i++) {
+        int ci = i >> 1;
+        int cn = (i & 1) ? (ci + 1 < cw ? ci + 1 : ci) : (ci > 0 ? ci - 1 : 0);
+        out[i] = (int16_t)(3 * c[ci] + c[cn]);          /* x4 */
+    }
+}
+
 static void i420_to_bgra(const uint8_t *y, int ys, const uint8_t *u, const uint8_t *v, int uvs,
                          uint8_t *dst, int w, int h)
 {
+    int cw = (w + 1) / 2, ch = (h + 1) / 2;
+    int16_t *ua = (int16_t *)malloc(sizeof(int16_t) * w * 4);
+    if (!ua) return;
+    int16_t *ub = ua + w, *va = ua + 2 * w, *vb = ua + 3 * w;
     for (int j = 0; j < h; j++) {
-        const uint8_t *yr = y + (size_t)j * ys, *ur = u + (size_t)(j / 2) * uvs, *vr = v + (size_t)(j / 2) * uvs;
+        int cj = j >> 1;
+        int cn = (j & 1) ? (cj + 1 < ch ? cj + 1 : cj) : (cj > 0 ? cj - 1 : 0);
+        upsample_row(u + (size_t)cj * uvs, cw, ua, w);
+        upsample_row(u + (size_t)cn * uvs, cw, ub, w);
+        upsample_row(v + (size_t)cj * uvs, cw, va, w);
+        upsample_row(v + (size_t)cn * uvs, cw, vb, w);
+        const uint8_t *yr = y + (size_t)j * ys;
         uint8_t *d = dst + (size_t)j * w * 4;
         for (int i = 0; i < w; i++) {
-            int Y = yr[i] << 16, U = ur[i / 2] - 128, V = vr[i / 2] - 128;
+            int U = ((3 * ua[i] + ub[i] + 8) >> 4) - 128;   /* /16 */
+            int V = ((3 * va[i] + vb[i] + 8) >> 4) - 128;
+            int Y = yr[i] << 16;
             d[0] = clamp8((Y + 116130 * U + 32768) >> 16);
             d[1] = clamp8((Y - 22554 * U - 46802 * V + 32768) >> 16);
             d[2] = clamp8((Y + 91881 * V + 32768) >> 16);
@@ -85,6 +108,7 @@ static void i420_to_bgra(const uint8_t *y, int ys, const uint8_t *u, const uint8
             d += 4;
         }
     }
+    free(ua);
 }
 
 /* ===================================================================== encoder */
@@ -97,7 +121,7 @@ typedef struct {
     long long ts;
 } JEnc;
 
-EXPORT void *jc_enc_new(int w, int h, float fps, int bitrate_kbps, int threads)
+EXPORT void *jc_enc_new(int w, int h, float fps, int bitrate_kbps, int threads, int max_qp)
 {
     JEnc *e = (JEnc *)calloc(1, sizeof(JEnc));
     if (!e) return NULL;
@@ -128,8 +152,8 @@ EXPORT void *jc_enc_new(int w, int h, float fps, int bitrate_kbps, int threads)
     p.bEnableBackgroundDetection = false;   /* not supported for screen content */
     p.bEnableAdaptiveQuant = false;
     p.bEnableSceneChangeDetect = true;
-    p.iMaxQp = 38;
-    p.iMinQp = 12;
+    p.iMaxQp = max_qp > 0 ? max_qp : 36;
+    p.iMinQp = 10;
     p.sSpatialLayers[0].iVideoWidth = w;
     p.sSpatialLayers[0].iVideoHeight = h;
     p.sSpatialLayers[0].fFrameRate = fps;

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jisr</string>
+    <string name="tagline">Control your computers from your phone</string>
+    <string name="control_title">Control a computer</string>
+    <string name="target_hint">Computer ID (9 digits) or IP address</string>
+    <string name="connect">Connect</string>
+    <string name="lan_devices">On your network</string>
+    <string name="recent">Recent connections</string>
+    <string name="none_yet">Nothing yet — type a computer ID above</string>
+    <string name="server">Connection server</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="about">About</string>
+    <string name="developer">Developer: Hassan Al-Amoudi</string>
+    <string name="free_note">Free for everyone</string>
+    <string name="version">Version</string>
+    <string name="password_title">Computer password</string>
+    <string name="password_msg">Enter the computer\'s password to connect directly, or leave it empty to ask its owner for approval.</string>
+    <string name="password">Password</string>
+    <string name="remember">Remember password</string>
+    <string name="cancel">Cancel</string>
+    <string name="connecting">Connecting…</string>
+    <string name="waiting">Waiting for the owner to accept…</string>
+    <string name="f_no_server">No connection server is set</string>
+    <string name="f_server_unreachable">Can\'t reach the connection server. Check your internet.</string>
+    <string name="f_offline">The computer is offline or the ID is wrong.</string>
+    <string name="f_password">Wrong password.</string>
+    <string name="f_denied">The owner declined or didn\'t answer.</string>
+    <string name="f_disabled">That computer doesn\'t accept requests.</string>
+    <string name="f_wayland">The remote computer uses Wayland and can\'t be controlled.</string>
+    <string name="f_network">The connection was lost.</string>
+    <string name="session_ended">Session ended</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="keyboard">Keyboard</string>
+    <string name="mode_touchpad">Touchpad mode</string>
+    <string name="mode_direct">Direct touch mode</string>
+    <string name="mode">Mode</string>
+    <string name="quality">Quality</string>
+    <string name="q_speed">Fastest</string>
+    <string name="q_balanced">Balanced</string>
+    <string name="q_best">Best quality</string>
+    <string name="send_files">Send file</string>
+    <string name="remote_files">Remote files</string>
+    <string name="keys">Keys</string>
+    <string name="home">Home</string>
+    <string name="up">Up</string>
+    <string name="close">Close</string>
+    <string name="downloaded" formatted="true">Saved to Downloads/Jisr: %1$s</string>
+    <string name="uploading" formatted="true">Sending %1$s — %2$d%%</string>
+    <string name="sent_ok" formatted="true">Sent to the computer: %1$s</string>
+    <string name="view_only">View only: the remote computer hasn\'t allowed control yet</string>
+    <string name="route_direct">direct</string>
+    <string name="route_relay">via server</string>
+    <string name="help_touchpad">Slide to move the pointer • Tap = click • Long-press then drag = drag • Two-finger tap = right click • Two fingers = scroll • Pinch = zoom</string>
+    <string name="help_direct">Tap where you want to click • Long-press = right click • Two fingers = scroll • Pinch = zoom</string>
+</resources>

@@ -10,16 +10,17 @@ import time
 
 from PySide6.QtCore import QObject, QRectF, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QColor, QCursor, QDesktopServices, QImage, QKeySequence, QPainter
-from PySide6.QtWidgets import (QComboBox, QDialog, QFileDialog, QHBoxLayout, QLabel,
-                               QListWidget, QListWidgetItem, QMainWindow, QMessageBox,
-                               QPushButton, QSizePolicy, QToolBar, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFileDialog, QHBoxLayout,
+                               QLabel, QListWidget, QListWidgetItem, QMainWindow, QMessageBox,
+                               QPushButton, QScrollArea, QSizePolicy, QToolBar, QVBoxLayout,
+                               QWidget)
 
 from .protocol import (BTN_EXTRA, BTN_LEFT, BTN_MIDDLE, BTN_RIGHT, BTN_SIDE, PKT, T_BUTTON,
                        T_KEY, T_MOVE, T_RELEASE_ALL, T_WHEEL)
 from .rd_files import CHUNK, Incoming, downloads_dir, pack_chunk, unpack_chunk
 from .rd_host import LineReader, parse_server
-from .rd_proto import (M_FILE, M_INPUT, M_JSON, M_VIDEO, RD_PORT, password_key, proof,
-                       viewer_handshake)
+from .rd_proto import (M_ACK, M_FILE, M_INPUT, M_JSON, M_VIDEO, M_VIDEO2, RD_PORT, password_key,
+                       proof, viewer_handshake)
 
 log = logging.getLogger("jisr.rd.viewer")
 IS_WIN = sys.platform == "win32"
@@ -155,7 +156,8 @@ class ViewerSession(QObject):
             elif has_pw and saved and saved.get("salt") == salt.hex():
                 key = bytes.fromhex(saved["key"])
             chan.send_json({"t": "auth", "name": self.my_name, "id": self.cfg.get("rd_id", ""),
-                            "proof": proof(key, chan.transcript) if key else None})
+                            "proof": proof(key, chan.transcript) if key else None,
+                            "caps": ["ack", "text"]})
             while True:
                 mtype, payload = chan.recv()
                 m = json.loads(payload)
@@ -195,12 +197,15 @@ class ViewerSession(QObject):
         while self.alive:
             mtype, payload = self.chan.recv()
             self.rx_bytes += len(payload) + 20
-            if mtype == M_VIDEO:
+            if mtype in (M_VIDEO, M_VIDEO2):
+                data = payload[1:] if mtype == M_VIDEO else payload[5:]
                 try:
-                    res = dec.decode(payload[1:])
+                    res = dec.decode(data)
                 except Exception:
                     self.chan.send_json({"t": "keyframe"})
-                    continue
+                    res = None
+                if mtype == M_VIDEO2:
+                    self.chan.send(M_ACK, payload[1:5])     # lets the host bound the latency
                 if res is None:
                     continue
                 buf, w, h = res
@@ -363,6 +368,7 @@ class RemoteView(QWidget):
         super().__init__()
         self.s = session
         self.img = None
+        self.actual = False            # 1:1 pixels instead of fit-to-window
         self.remote_w = self.remote_h = 0
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.StrongFocus)
@@ -378,11 +384,21 @@ class RemoteView(QWidget):
     def new_frame(self):
         img = self.s.take_frame()
         if img is not None:
+            if self.actual and (self.img is None or self.img.size() != img.size()):
+                self.setFixedSize(img.size() / max(self.devicePixelRatioF(), 1.0))
             self.img = img
             self.update()
 
+    def set_actual(self, on):
+        self.actual = on
+        if on and self.img is not None:
+            self.setFixedSize(self.img.size() / max(self.devicePixelRatioF(), 1.0))
+        elif not on:
+            self.setMinimumSize(320, 200)
+            self.setMaximumSize(16777215, 16777215)
+
     def _target_rect(self):
-        if self.img is None:
+        if self.img is None or self.actual:
             return QRectF(0, 0, self.width(), self.height())
         iw, ih = self.img.width(), self.img.height()
         scale = min(self.width() / iw, self.height() / ih)
@@ -547,7 +563,12 @@ class SessionWindow(QMainWindow):
         self.setWindowTitle(title)
         self.resize(1280, 780)
         self.view = RemoteView(session)
-        self.setCentralWidget(self.view)
+        self.scroll = QScrollArea()
+        self.scroll.setWidget(self.view)
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setAlignment(Qt.AlignCenter)
+        self.scroll.setStyleSheet("QScrollArea{background:#0b1220;border:none}")
+        self.setCentralWidget(self.scroll)
         self.files_dlg = None
 
         tb = QToolBar()
@@ -564,7 +585,14 @@ class SessionWindow(QMainWindow):
         self.quality.currentIndexChanged.connect(
             lambda i: session.send_json({"t": "quality", "q": self.quality.itemData(i)}))
         tb.addWidget(self.quality)
+        self.act_actual = QAction(t("rd_actual_size"), self)
+        self.act_actual.setCheckable(True)
+        self.act_actual.toggled.connect(self._actual)
+        tb.addAction(self.act_actual)
         tb.addSeparator()
+        act_paste = QAction(t("rd_paste_text"), self)
+        act_paste.triggered.connect(self._paste)
+        tb.addAction(act_paste)
         act_send = QAction(t("rd_send_files"), self)
         act_send.triggered.connect(self._send_files)
         tb.addAction(act_send)
@@ -613,6 +641,17 @@ class SessionWindow(QMainWindow):
             self.statusBar().hide()
             self.act_full.setText(self.t("rd_window"))
             self.hide_timer.start(1500)
+        self.view.setFocus()
+
+    def _actual(self, on):
+        self.scroll.setWidgetResizable(not on)
+        self.view.set_actual(on)
+        self.view.setFocus()
+
+    def _paste(self):
+        text = QApplication.clipboard().text()
+        if text:
+            self.s.send_json({"t": "text", "s": text[:2000]})
         self.view.setFocus()
 
     def _stats(self, st):
