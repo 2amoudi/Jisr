@@ -79,7 +79,7 @@ class RemoteFilesDialog(private val act: Activity, private val client: RdClient,
     private val labels = ArrayList<String>()
     private val adapter = ArrayAdapter(act, android.R.layout.simple_list_item_1, labels)
     private var path = ""
-    private var parent = ""
+    private var parentPath = ""
     private val dialog: AlertDialog
 
     init {
@@ -88,7 +88,7 @@ class RemoteFilesDialog(private val act: Activity, private val client: RdClient,
             val p = Ui.dp(act, 16f); setPadding(p, Ui.dp(act, 8f), p, 0)
         }
         val nav = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        nav.addView(Button(act).apply { text = act.getString(R.string.up); isAllCaps = false; setOnClickListener { if (parent.isNotEmpty()) ls(parent) } })
+        nav.addView(Button(act).apply { text = act.getString(R.string.up); isAllCaps = false; setOnClickListener { if (parentPath.isNotEmpty()) ls(parentPath) } })
         nav.addView(Button(act).apply { text = act.getString(R.string.home); isAllCaps = false; setOnClickListener { ls("") } })
         box.addView(nav)
         box.addView(pathView)
@@ -113,7 +113,7 @@ class RemoteFilesDialog(private val act: Activity, private val client: RdClient,
 
     fun onMessage(m: Map<String, Any?>) {
         if (m.str("t") != "ls_result" || !dialog.isShowing) return
-        path = m.str("path"); parent = m.str("parent")
+        path = m.str("path"); parentPath = m.str("parent")
         pathView.text = path
         entries.clear(); labels.clear()
         (m["entries"] as? List<*>)?.forEach { e ->
